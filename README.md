@@ -77,7 +77,9 @@ Each evaluation of $`N`$ takes three steps:
 2. Velocity: $`\hat u = i k_y\hat\psi`$, $`\hat v = -i k_x\hat\psi`$.
 3. Multiply $`u w`$ and $`v w`$ on the grid, transform back, and drop the modes above the 2/3 rule.
 
-The initial vorticity is a sample of $`\mathcal N\big(0,\, 9^2(-\Delta + 3^2 I)^{-5/2}\big)`$ and the forcing is $`f = 0.1(\sin(x+y) + \cos(x+y))`$. The reference solution uses twice the resolution and a 16 times smaller $`\Delta t`$.
+The initial vorticity is a sample of $`\mathcal N\big(0,\, 9^2(-\Delta + 3^2 I)^{-5/2}\big)`$ and the forcing is the Kolmogorov forcing $`f = -n\cos(ny)`$ with $`n = 1`$. The reference solution uses twice the resolution and a 16 times smaller $`\Delta t`$. Errors and figures evaluate the Fourier series on a grid 8 times finer than $`N_x`$.
+
+The paper prints $`\Delta\psi = w`$ with $`\mathbf u = \nabla\times\psi\hat{\mathbf z}`$, which gives $`\nabla\times\mathbf u = -w`$. This code uses $`-\Delta\psi = w`$, consistent with $`w = \nabla\times\mathbf u`$.
 
 ## Reference
 

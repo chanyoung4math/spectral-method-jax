@@ -35,20 +35,20 @@ def plot_1d(x, u, u_true, times, title, pde_type, name):
     _save(fig, pde_type, name)
 
 
-def plot_2d(w, w_ref, times, title, pde_type, name):
-    """w, w_ref: (len(times), Nx, Nx). Rows: reference, solution, absolute error. Columns: time."""
-    fig, axs = plt.subplots(3, len(times), figsize=(6 * len(times), 16), squeeze=False)
-    fig.suptitle(title, fontsize=22)
+def plot_2d(w, w_ref, rel_l2, rel_linf, times, title, pde_type, name):
+    """w, w_ref: (len(times), n, n) on a fine grid. Rows: reference, solution, absolute error. Columns: time."""
+    fig, axs = plt.subplots(3, len(times), figsize=(6 * len(times), 18), squeeze=False)
+    fig.suptitle(title, fontsize=22, y=0.99)
     for j, t in enumerate(times):
         vmin, vmax = w_ref[j].min(), w_ref[j].max()
         rows = [(w_ref[j], f"Reference $w$, t = {t:.2f}", "jet", vmin, vmax),
-                (w[j], f"Spectral $w_N$, t = {t:.2f}", "jet", vmin, vmax),
+                (w[j], f"Spectral $w_N$, t = {t:.2f}\nRel $L^2$ {rel_l2[j]:.1e}  |  Rel $L^\\infty$ {rel_linf[j]:.1e}", "jet", vmin, vmax),
                 (np.abs(w[j] - w_ref[j]), "Absolute Error", "hot", None, None)]
         for ax, (field, label, cmap, lo, hi) in zip(axs[:, j], rows):
             im = ax.imshow(field.T, origin="lower", extent=(0, 2 * np.pi, 0, 2 * np.pi),
                            cmap=cmap, vmin=lo, vmax=hi)
             fig.colorbar(im, ax=ax, shrink=0.85)
-            ax.set_title(label, fontsize=20)
+            ax.set_title(label, fontsize=18)
             ax.set_xlabel("$x$", fontsize=16)
             ax.set_ylabel("$y$", fontsize=16)
     _save(fig, pde_type, name)
